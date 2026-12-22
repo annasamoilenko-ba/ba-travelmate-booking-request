@@ -21,7 +21,7 @@ Here are step-by-step instructions to set up the necessary libraries and package
    ```
 3. **Navigate to the project folder:**
    ```bash
-   cd "path/to/mate-academy-travel-mate"
+   cd "path/to/ba-travelmate-booking-request"
    ```
 4. **Install all needed libraries and packages:**
    ```bash
@@ -38,7 +38,7 @@ Here are step-by-step instructions to set up the necessary libraries and package
 1. **Install Node.js:** Download and install the LTS version of Node.js from [nodejs.org](https://nodejs.org/). This installer automatically includes npm (node package manager).
 2. **Open Command Prompt or PowerShell** and **navigate to the project folder:**
    ```cmd
-   cd "path\to\mate-academy-travel-mate"
+   cd "path\to\ba-travelmate-booking-request"
    ```
 3. **Install all needed libraries and packages:**
    ```cmd
@@ -49,3 +49,31 @@ Here are step-by-step instructions to set up the necessary libraries and package
    npm run dev
    ```
 5. **View the website:** Open your browser and go to the link provided in your terminal (usually `http://localhost:5173`).
+
+## Requirements
+
+- **Node.js 20.19 or newer** (required by Vite 8). Check with `node -v`.
+
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the local dev server (http://localhost:5173) |
+| `npm run build` | Production build + pre-rendered HTML in `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm test` | Unit and component tests (Vitest + Testing Library + axe) |
+| `npm run lint` | ESLint, including accessibility rules (jsx-a11y) |
+| `npm run typecheck` | Type-check JavaScript via JSDoc (`tsc`, `checkJs`) |
+| `npm run format` | Format the code with Prettier |
+| `npm run check` | Lint + typecheck + tests + build — run before a pull request |
+
+## No backend
+
+The landing page is static: the search form and the Log in / Sign up dialogs validate input in the
+browser and show a message — nothing is sent anywhere.
+
+## What the landing page follows
+
+- **Scope and wording:** `documentation/BRD_TravelMate.docx` (v0.2, Hotel Search and Filtering).
+- **Registration date of birth:** `documentation/date-of-birth-requirements.md`, mirrored in `src/lib/validation.js`.
+- Hotel, price and destination values on the page are example data and are labelled as such.
