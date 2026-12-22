@@ -1,0 +1,108 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* ---------- progress: one segment per step ---------- */
+.progress {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 28px;
+}
+.progress i {
+  position: relative;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+/* finished steps: full; upcoming: empty; active: animated fill (or full when not playing) */
+.progress i::after,
+.progress b {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+.progress i::after {
+  transform: scaleX(0);
+}
+.progress i[data-state='done']::after {
+  transform: scaleX(1);
+}
+.progress b {
+  transform: scaleX(1);
+}
+.progress[data-playing='true'] b {
+  animation: fill var(--duration) linear both;
+}
+.progress[data-paused='true'] b {
+  animation-play-state: paused;
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- steps ---------- */
+.steps {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+}
+/* every description is always visible → the column never changes height */
+.step {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 18px 22px;
+  border-radius: 18px;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--muted); /* dimmed by colour, not opacity — keeps text contrast ≥ 4.5:1 */
+  text-align: left;
+  transition:
+    color 0.4s,
+    background 0.4s,
+    border-color 0.4s;
+}
+.step:hover {
+  border-color: var(--line);
+}
+.step[data-active='true'] {
+  color: var(--text);
+  background: var(--glass);
+  border-color: var(--line);
+}
+.step small {
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.step[data-active='true'] small {
+  color: var(--accent);
+}
+.stepTitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.stepText {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

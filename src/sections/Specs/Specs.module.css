@@ -1,0 +1,55 @@
+.specs {
+  padding-top: 60px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 60px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 30px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+/* visual order: number, label, source — DOM keeps dt before dd */
+.stat dt {
+  order: 1;
+  color: var(--text);
+}
+.stat dd:first-of-type {
+  order: 0;
+}
+.source {
+  order: 2;
+  margin-top: auto;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.num {
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, var(--white), var(--muted));
+  background-clip: text;
+  color: transparent;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
