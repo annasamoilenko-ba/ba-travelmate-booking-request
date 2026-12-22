@@ -1,0 +1,269 @@
+/* No overflow clipping here: the search dropdowns must be able to extend below the hero.
+   z-index keeps them above the following sections. Only the scenery is clipped. */
+.hero {
+  position: relative;
+  z-index: 2;
+  height: 100svh;
+  min-height: 680px;
+  isolation: isolate;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+}
+/* only moving layers get their own compositor layer — and only where parallax runs */
+@media (min-width: 901px) {
+  .layer[data-depth] {
+    will-change: transform;
+  }
+}
+
+/* Scroll depth runs on the compositor, in sync with native/trackpad/touch scrolling.
+   Over the first screen of scroll a layer moves down by depth × 100vh (same as the JS fallback).
+   `translate` here + JS pointer `transform` compose instead of overwriting each other. */
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+    .layer[data-depth] {
+      animation: depth linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+@keyframes depth {
+  to {
+    translate: 0 calc(var(--depth) * 100vh);
+  }
+}
+
+.sky {
+  background: radial-gradient(120% 80% at 70% 110%, #ff9a6b 0%, #c4507a 28%, #3b2a6b 55%, var(--ink) 85%);
+}
+
+.stars {
+  background-image:
+    radial-gradient(1.5px 1.5px at 10% 20%, var(--white), transparent),
+    radial-gradient(1px 1px at 30% 8%, var(--white), transparent),
+    radial-gradient(1.2px 1.2px at 55% 15%, var(--white), transparent),
+    radial-gradient(1px 1px at 70% 30%, var(--white), transparent),
+    radial-gradient(1.6px 1.6px at 85% 12%, var(--white), transparent),
+    radial-gradient(1px 1px at 92% 40%, var(--white), transparent),
+    radial-gradient(1px 1px at 20% 45%, var(--white), transparent),
+    radial-gradient(1.3px 1.3px at 42% 35%, var(--white), transparent),
+    radial-gradient(1px 1px at 65% 5%, var(--white), transparent),
+    radial-gradient(1px 1px at 5% 38%, var(--white), transparent);
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  to {
+    opacity: 0.4;
+  }
+}
+
+.sun {
+  position: absolute;
+  left: 62%;
+  top: 52%;
+  width: 340px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe3a3 0%, #ffb36b 45%, transparent 70%);
+  filter: blur(2px);
+}
+
+.cloud {
+  position: absolute;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--white) 18%, transparent);
+  filter: blur(8px);
+}
+.c1 {
+  width: 260px;
+  top: 24%;
+  left: -280px;
+  animation: drift 60s linear infinite;
+}
+.c2 {
+  width: 180px;
+  top: 36%;
+  left: -200px;
+  animation: drift 45s linear infinite -20s;
+}
+.c3 {
+  width: 320px;
+  top: 16%;
+  left: -340px;
+  animation: drift 80s linear infinite -50s;
+}
+@keyframes drift {
+  to {
+    transform: translateX(calc(100vw + 400px));
+  }
+}
+
+.ridge {
+  position: absolute;
+  bottom: 0;
+  left: -5%;
+  width: 110%;
+  max-width: none;
+}
+.r1 {
+  height: 62%;
+}
+.r2 {
+  height: 48%;
+}
+.r3 {
+  height: 34%;
+}
+.r4 {
+  height: 14%;
+}
+
+/* flight */
+.flight {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.trail {
+  fill: none;
+  stroke: color-mix(in oklch, var(--white) 35%, transparent);
+  stroke-width: 2;
+  stroke-dasharray: 4 10;
+  animation: dash 2s linear infinite;
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+.plane {
+  fill: var(--white);
+  filter: drop-shadow(0 0 8px color-mix(in oklch, var(--white) 70%, transparent));
+}
+
+/* content */
+.content {
+  position: relative;
+  z-index: 5;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-areas:
+    'copy stage'
+    'search search';
+  align-content: center;
+  align-items: center;
+  column-gap: 40px;
+  padding-top: 70px;
+}
+.copy {
+  grid-area: copy;
+}
+.stageCell {
+  grid-area: stage;
+}
+.searchRow {
+  grid-area: search;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 6px 14px 6px 6px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+  font-size: 0.85rem;
+}
+.badge b {
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-2);
+  color: var(--ink);
+  font-size: 0.75rem;
+}
+
+.title {
+  font-size: clamp(2.6rem, 6.2vw, 5.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  margin: 22px 0;
+  max-width: 11ch;
+}
+/* background-clip: text only paints inside the element's box, and italic glyphs
+   (the tail of "g", the top of "t") overhang it — pad the box, then cancel the
+   padding with negative margins so the layout doesn't shift. */
+.title em {
+  font-style: italic;
+  padding: 0 0.14em 0.16em 0.04em;
+  margin: 0 -0.14em -0.16em -0.04em;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--pink));
+  background-clip: text;
+  color: transparent;
+}
+/* overflow: hidden is needed for the rise-in animation; the padding keeps
+   descenders and italic overhang inside the visible area. */
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0 0.16em 0.2em 0.04em;
+  margin: 0 0.06em -0.14em -0.04em;
+}
+.word > span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: rise 0.9s var(--ease-out) forwards;
+  animation-delay: calc(var(--i) * 90ms + 200ms);
+}
+@keyframes rise {
+  to {
+    transform: none;
+  }
+}
+
+.sub {
+  max-width: 520px;
+  color: color-mix(in oklch, var(--text) 90%, transparent);
+  font-size: 1.1rem;
+  opacity: 0;
+  animation: fade 1s 0.9s forwards;
+}
+@keyframes fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    height: auto;
+    min-height: 100svh;
+  }
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'copy' 'search' 'stage';
+    padding-block: 120px 140px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word > span {
+    transform: none;
+  }
+}

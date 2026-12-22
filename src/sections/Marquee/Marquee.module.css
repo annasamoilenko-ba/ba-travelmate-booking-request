@@ -1,0 +1,73 @@
+.marquee {
+  --gap: 48px;
+  position: relative;
+  overflow: hidden;
+  padding-block: 22px;
+  border-block: 1px solid var(--line);
+  background: var(--ink-2);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll 40s linear infinite;
+}
+.track[data-paused='true'],
+.marquee:hover .track {
+  animation-play-state: paused;
+}
+
+.list {
+  display: flex;
+  list-style: none;
+}
+.list li {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  padding-right: var(--gap);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--muted); /* ≥ 4.5:1 on --ink-2 */
+}
+.list li::after {
+  content: '✦';
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.toggle {
+  position: absolute;
+  right: var(--space-4);
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--ink-2);
+  color: var(--text);
+}
+
+/* reduced motion: static wrapping list, nothing hidden off-screen */
+.marquee[data-static='true'] .track {
+  width: auto;
+  animation: none;
+  justify-content: center;
+}
+.marquee[data-static='true'] .list {
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: var(--space-2);
+  padding-inline: var(--gutter);
+}
