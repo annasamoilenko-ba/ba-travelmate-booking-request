@@ -1,0 +1,9 @@
+dist
+dist-ssr
+.playwright-mcp
+package-lock.json
+api
+docs
+documentation
+.claude
+*.md
