@@ -1,0 +1,130 @@
+/* Sized in `em` so the same card scales inside a phone mock-up or a full-width card. */
+.hotel {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.6em 0.7em;
+  border-radius: 1em;
+  background: var(--glass);
+  overflow: hidden;
+}
+
+.media {
+  width: 2.8em;
+  aspect-ratio: 1;
+  border-radius: 0.6em;
+  background: var(--thumb);
+}
+
+/* photo variant: full-width main room photo on top (FR-G-002.2) */
+.hotel[data-photo='true'] {
+  grid-template-columns: 1fr auto;
+  padding: 0;
+}
+.hotel[data-photo='true'] .media {
+  position: relative;
+  grid-column: 1 / -1;
+  width: 100%;
+  aspect-ratio: auto;
+  height: 7.5em;
+  border-radius: 0;
+}
+.hotel[data-photo='true'] .body {
+  padding: 0.6em 0 0.7em 0.8em;
+}
+.hotel[data-photo='true'] .price {
+  padding: 0.6em 0.8em 0.7em 0;
+}
+.hotel[data-photo='true'] .sponsored {
+  position: absolute;
+  top: 0.6em;
+  left: 0.6em;
+}
+
+.hotel[data-available='false'] {
+  opacity: 0.6;
+}
+
+.body {
+  min-width: 0;
+}
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.name {
+  font-size: 0.95em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meta,
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 0.6em;
+  color: var(--muted);
+  font-size: 0.78em;
+}
+.tags {
+  margin-top: 0.2em;
+}
+
+.score {
+  padding: 0 0.4em;
+  border-radius: 0.35em;
+  background: var(--sky);
+  color: var(--white);
+  font-weight: 700;
+}
+.score[data-empty='true'] {
+  background: none;
+  padding: 0;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.ok {
+  color: var(--mint);
+}
+.tag {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.sponsored {
+  padding: 0.1em 0.5em;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: color-mix(in oklch, var(--ink) 70%, transparent);
+  color: var(--muted);
+  font-size: 0.68em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.price {
+  text-align: right;
+}
+.price b {
+  display: block;
+  color: var(--accent-2);
+  font-size: 1em;
+}
+.price small {
+  color: var(--muted);
+  font-size: 0.7em;
+  white-space: nowrap;
+}
+.price .soldOut {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.75em;
+  white-space: normal;
+}
+.meta span {
+  white-space: nowrap;
+}

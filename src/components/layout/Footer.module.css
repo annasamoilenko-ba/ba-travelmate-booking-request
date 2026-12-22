@@ -1,0 +1,15 @@
+.footer {
+  border-top: 1px solid var(--line);
+  padding-block: 40px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.brand {
+  color: var(--text);
+}

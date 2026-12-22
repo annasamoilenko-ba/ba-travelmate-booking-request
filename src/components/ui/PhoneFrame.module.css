@@ -1,0 +1,61 @@
+.device {
+  --w: var(--phone-w, 300px);
+  --r: calc(var(--w) * 0.15);
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 300 / 610;
+  transform-style: preserve-3d;
+}
+
+/* back plate → visible edge when the phone turns */
+.back {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r);
+  background: linear-gradient(160deg, oklch(36% 0.09 275), oklch(14% 0.05 272));
+  transform: translateZ(-14px);
+  box-shadow: 0 60px 120px -30px oklch(0% 0 0 / 0.8);
+}
+
+.body {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--r);
+  border: calc(var(--w) * 0.033) solid oklch(26% 0.08 275);
+  background: oklch(12% 0.04 272);
+  box-shadow:
+    inset 0 0 0 1px oklch(100% 0 0 / 0.08),
+    0 0 0 1px var(--line);
+}
+
+.island {
+  position: absolute;
+  top: calc(var(--w) * 0.025);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 3;
+  width: 30%;
+  height: calc(var(--w) * 0.08);
+  border-radius: 99px;
+  background: #000;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+}
+
+/* specular highlight that follows --glare-x/y from usePointerTilt */
+.glare {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 70% at var(--glare-x, 30%) var(--glare-y, 10%),
+    oklch(100% 0 0 / 0.16),
+    transparent 55%
+  );
+  mix-blend-mode: screen;
+}
